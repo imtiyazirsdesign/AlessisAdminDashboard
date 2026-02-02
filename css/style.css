@@ -1,0 +1,249 @@
+:root {
+    --primary: #0f3d2e;
+    --secondary: #1f7a5a;
+    --bg: #f4faf7;
+    --white: #ffffff;
+    --text: #1f2937;
+    --muted: #9ca3af;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Inter", sans-serif;
+    background: var(--bg);
+    overflow-x: hidden;
+}
+
+/* ================= SIDEBAR ================= */
+.sidebar {
+    width: 260px;
+    height: 100vh;
+    position: fixed;
+    top: 0;
+    left: 0;
+    background: linear-gradient(180deg, #0f3d2e, #0b2e22);
+    color: #fff;
+    transition: all 0.3s ease;
+    z-index: 999;
+    overflow-y: auto;
+}
+
+/* Collapsed (desktop) */
+.sidebar.collapsed {
+    width: 80px;
+}
+
+/* Brand */
+.brand {
+    padding: 20px;
+    text-align: center;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.brand-logo img {
+    max-width: 100%;
+    transition: 0.3s;
+}
+
+.sidebar.collapsed .brand-logo img {
+    width: 40px;
+}
+
+.brand p {
+    font-size: 13px;
+    margin-top: 8px;
+    color: #cdeee3;
+}
+
+.sidebar.collapsed .brand p {
+    display: none;
+}
+
+/* ================= MENU ================= */
+.menu {
+    list-style: none;
+    padding: 10px;
+}
+
+.menu li {
+    margin-bottom: 6px;
+}
+
+.menu a,
+.dropdown-toggle {
+    padding: 12px 16px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #cdeee3;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.menu i {
+    font-size: 18px;
+    min-width: 22px;
+}
+
+/* Hover / Active */
+.menu a:hover,
+.menu li.active>a,
+.dropdown-toggle:hover {
+    background: var(--secondary);
+    color: #fff;
+}
+
+/* Hide text when collapsed */
+.sidebar.collapsed span,
+.sidebar.collapsed .bi-chevron-down {
+    display: none;
+}
+
+/* ================= DROPDOWN ================= */
+.dropdown .dropdown-toggle {
+    position: relative;
+}
+
+.dropdown .bi-chevron-down {
+    font-size: 12px;
+}
+
+.submenu {
+    display: none;
+    padding-left: 36px;
+    margin-top: 4px;
+}
+
+.dropdown.open .submenu {
+    display: block;
+}
+
+.submenu a {
+    font-size: 14px;
+    padding: 8px 12px;
+    display: block;
+    border-radius: 8px;
+    color: #b7e4d7;
+}
+
+.submenu a:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff;
+}
+
+/* ================= MAIN ================= */
+.main {
+    margin-left: 260px;
+    min-height: 100vh;
+    transition: all 0.3s ease;
+}
+
+.sidebar.collapsed+.main {
+    margin-left: 80px;
+}
+
+/* ================= TOPBAR ================= */
+.topbar {
+    height: 64px;
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(10px);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.topbar button {
+    background: none;
+    border: none;
+    font-size: 22px;
+    color: var(--primary);
+}
+
+.top-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 500;
+}
+
+.top-right img {
+    border-radius: 50%;
+}
+
+/* ================= CONTENT ================= */
+.content {
+    padding: 24px;
+}
+
+/* Cards */
+.stat {
+    padding: 20px;
+    border-radius: 18px;
+    background: var(--white);
+    border: none;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.06);
+}
+
+.stat p {
+    color: var(--muted);
+    margin-bottom: 4px;
+}
+
+.stat h3 {
+    color: var(--primary);
+    font-weight: 700;
+}
+
+/* ================= OVERLAY (MOBILE) ================= */
+.sidebar-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+    z-index: 998;
+    opacity: 0;
+    visibility: hidden;
+    transition: 0.3s;
+}
+
+/* show overlay when sidebar open on mobile */
+.sidebar.show + .sidebar-overlay {
+    opacity: 1;
+    visibility: visible;
+}
+
+
+/* ================= MOBILE ================= */
+@media (max-width: 992px) {
+
+    .sidebar {
+        left: -260px;
+    }
+
+    .sidebar.show {
+        left: 0;
+    }
+
+    .main {
+        margin-left: 0;
+    }
+
+    .sidebar.collapsed {
+        width: 260px;
+    }
+
+    .sidebar.collapsed span {
+        display: inline;
+    }
+}

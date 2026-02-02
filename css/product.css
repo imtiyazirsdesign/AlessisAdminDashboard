@@ -1,0 +1,35 @@
+/* ================= PRODUCT TABLE ================= */
+.product-table th {
+    font-weight: 600;
+    color: var(--text);
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.product-table td {
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.product-table tbody tr:hover {
+    background: #f9fffc;
+}
+
+.badge {
+    font-weight: 500;
+    padding: 6px 10px;
+    border-radius: 12px;
+}
+
+.btn-outline-primary {
+    border-color: var(--secondary);
+    color: var(--secondary);
+}
+
+.btn-outline-primary:hover {
+    background: var(--secondary);
+    color: #fff;
+}
+
+.btn-outline-danger:hover {
+    background: #dc3545;
+    color: #fff;
+}

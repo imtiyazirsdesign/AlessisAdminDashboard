@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Orders | Alessis Admin</title>
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+    <!-- Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet" />
+
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Kavoon&display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800;900&display=swap" rel="stylesheet">
+    <!-- CSS -->
+    <link rel="stylesheet" href="./css/style.css" />
+    <link rel="stylesheet" href="./css/order.css">
+</head>
+
+<body>
+
+    <!-- ===== SIDEBAR ===== -->
+    <aside class="sidebar" id="sidebar">
+        <div class="brand">
+            <div class="brand-logo">
+                <img src="./images/logo.png" width="100" alt="Logo" />
+            </div>
+            <p>Admin Panel</p>
+        </div>
+
+        <ul class="menu">
+            <li>
+                <a href="./index.html"><i class="bi bi-grid"></i><span>Dashboard</span></a>
+            </li>
+
+            <li class="dropdown">
+                <div class="dropdown-toggle">
+                    <i class="bi bi-bag"></i><span>Products</span>
+                    <i class="bi bi-chevron-down ms-auto"></i>
+                </div>
+                <ul class="submenu">
+                    <li><a href="./products.html">All Products</a></li>
+                    <li><a href="./add-product.html">Add Product</a></li>
+                </ul>
+            </li>
+
+            <li class="active">
+                <a href="./orders.html"><i class="bi bi-cart-check"></i><span>Orders</span></a>
+            </li>
+
+            <li>
+                <a href="./blogs.html"><i class="bi bi-journal-text"></i><span>Blogs</span></a>
+            </li>
+
+            <li>
+                <a href="./customers.html"><i class="bi bi-people"></i><span>Customers</span></a>
+            </li>
+
+            <li>
+                <a href="./settings.html"><i class="bi bi-gear"></i><span>Settings</span></a>
+            </li>
+        </ul>
+    </aside>
+
+    <!-- ===== MAIN ===== -->
+    <div class="main">
+
+        <header class="topbar">
+            <button id="sidebarToggle">
+                <i class="bi bi-list" id="toggleIcon"></i>
+            </button>
+            <div class="top-right">
+                <span>Admin</span>
+                <img src="https://i.pravatar.cc/40">
+            </div>
+        </header>
+
+        <main class="content">
+
+            <div class="page-header">
+                <div>
+                    <h4>Orders</h4>
+                    <p class="text-muted">Manage customer orders</p>
+                </div>
+            </div>
+
+            <!-- FILTERS -->
+            <div class="order-filters">
+                <input type="text" id="searchInput" class="form-control" placeholder="Search Order ID / Customer">
+                <select id="statusFilter" class="form-select">
+                    <option value="">All Status</option>
+                    <option value="Pending">Pending</option>
+                    <option value="Processing">Processing</option>
+                    <option value="Completed">Completed</option>
+                    <option value="Cancelled">Cancelled</option>
+                </select>
+            </div>
+
+            <!-- TABLE -->
+            <div class="table-card">
+                <div class="table-responsive">
+                    <table class="table align-middle">
+                        <thead>
+                            <tr>
+                                <th>Order ID</th>
+                                <th>Customer</th>
+                                <th>Date</th>
+                                <th>Amount</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="ordersTable"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- PAGINATION -->
+            <div class="pagination-wrap">
+                <button class="btn btn-light" id="prevPage">Prev</button>
+                <span id="pageNumbers"></span>
+                <button class="btn btn-light" id="nextPage">Next</button>
+            </div>
+
+        </main>
+    </div>
+
+
+
+
+    </div>
+    <!-- JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="./js/script.js"></script>
+    <script src="./js/orders.js"></script>
+</body>
+
+</html>

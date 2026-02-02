@@ -1,0 +1,185 @@
+/* ===============================
+   ORDERS PAGE STYLES
+================================ */
+
+/* Page Header */
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+.page-header h4 {
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.page-header p {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+/* ===============================
+   FILTER BAR
+================================ */
+.order-filters {
+  display: grid;
+  grid-template-columns: 1fr 220px;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.order-filters input,
+.order-filters select {
+  height: 42px;
+  border-radius: 10px;
+  font-size: 14px;
+}
+
+.order-filters select {
+  cursor: pointer;
+}
+
+/* ===============================
+   TABLE CARD
+================================ */
+.table-card {
+  background: var(--white);
+  border-radius: 18px;
+  padding: 10px;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.06);
+}
+
+/* Table */
+.table {
+  margin: 0;
+}
+
+.table thead th {
+  font-size: 13px;
+  font-weight: 600;
+  color: #6b7280;
+  text-transform: uppercase;
+  border-bottom: 1px solid #e5e7eb;
+  padding: 14px 12px;
+}
+
+.table tbody td {
+  font-size: 14px;
+  padding: 14px 12px;
+  vertical-align: middle;
+}
+
+.table tbody tr {
+  transition: background 0.2s ease;
+}
+
+.table tbody tr:hover {
+  background: #f9fafb;
+}
+
+/* ===============================
+   STATUS BADGES
+================================ */
+.badge {
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  display: inline-block;
+}
+
+/* Dynamic status classes (JS driven) */
+.badge.Pending {
+  background: #fff7ed;
+  color: #c2410c;
+}
+
+.badge.Processing {
+  background: #eff6ff;
+  color: #1d4ed8;
+}
+
+.badge.Completed {
+  background: #ecfdf5;
+  color: #047857;
+}
+
+.badge.Cancelled {
+  background: #fef2f2;
+  color: #b91c1c;
+}
+
+/* ===============================
+   PAGINATION
+================================ */
+.pagination-wrap {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  margin-top: 22px;
+  flex-wrap: wrap;
+}
+
+.pagination-wrap button {
+  min-width: 36px;
+  height: 36px;
+  font-size: 14px;
+  border-radius: 8px;
+}
+
+.pagination-wrap .btn-primary {
+  background: var(--secondary);
+  border-color: var(--secondary);
+}
+
+.pagination-wrap .btn-primary:hover {
+  background: var(--primary);
+  border-color: var(--primary);
+}
+
+/* ===============================
+   EMPTY STATE (Optional)
+================================ */
+.empty-state {
+  text-align: center;
+  padding: 40px 10px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* ===============================
+   RESPONSIVE
+================================ */
+@media (max-width: 768px) {
+  .order-filters {
+    grid-template-columns: 1fr;
+  }
+
+  .table thead {
+    display: none;
+  }
+
+  .table tbody tr {
+    display: block;
+    margin-bottom: 12px;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    padding: 12px;
+  }
+
+  .table tbody td {
+    display: flex;
+    justify-content: space-between;
+    padding: 6px 0;
+    font-size: 13px;
+  }
+
+  .table tbody td::before {
+    content: attr(data-label);
+    font-weight: 600;
+    color: #6b7280;
+  }
+}
